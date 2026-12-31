@@ -1,6 +1,6 @@
 'use client';
 
-import { Code2, Sparkles, ChevronDown, ChevronRight } from 'lucide-react';
+import { BookOpen, Code2, Sparkles, ChevronDown, ChevronRight } from 'lucide-react';
 import { useState } from 'react';
 
 const STANDARDS = ['all', 'std-0', 'std-1', 'std-2', 'std-3', 'std-4', 'std-5'] as const;
@@ -41,6 +41,25 @@ export function Sidebar({
 
   return (
     <aside className="flex min-w-0 flex-col gap-4 lg:col-span-4">
+      {/* Brief Intro for New Visitors */}
+      <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-4">
+        <div className="mb-1.5 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-400">
+          <BookOpen className="h-3.5 w-3.5" />
+          <span>What is Solidity School?</span>
+        </div>
+        <p className="text-xs leading-relaxed text-zinc-300">
+          An open-source, hands-on smart contract curriculum organized into progressive difficulty
+          levels (<span className="font-mono text-emerald-300">std-0</span> to{' '}
+          <span className="font-mono text-emerald-300">std-5</span>) with problem statements,
+          hints, and reference contracts.
+        </p>
+        <p className="mt-2 text-[11px] text-zinc-400">
+          Use this AI mentor to explore tasks, get progressive hints without spoilers, or review
+          your Solidity code against the repo.
+        </p>
+      </div>
+
+      {/* Filter Curriculum Standard */}
       <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-4">
         <label className="mb-2 block text-xs font-medium uppercase tracking-wider text-zinc-400">
           Filter Curriculum Standard
@@ -63,6 +82,7 @@ export function Sidebar({
         </div>
       </div>
 
+      {/* Quick Prompts */}
       <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-4">
         <div className="mb-2 flex items-center justify-between">
           <span className="text-xs font-medium uppercase tracking-wider text-zinc-400">
@@ -86,6 +106,7 @@ export function Sidebar({
         </div>
       </div>
 
+      {/* Code Snippet Box */}
       <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-4">
         <button
           type="button"
